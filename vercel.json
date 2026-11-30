@@ -5,8 +5,8 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.taasinteriorstyling.in" }],
-      "destination": "https://taasinteriorstyling.in/$1",
+      "has": [{ "type": "host", "value": "www.taasinteriorstylist.in" }],
+      "destination": "https://taasinteriorstylist.in/$1",
       "permanent": true
     }
   ],
@@ -23,7 +23,7 @@
         { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://taasinteriorstyling.in; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://taasinteriorstylist.in; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'"
         }
       ]
     },

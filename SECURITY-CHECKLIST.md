@@ -9,4 +9,4 @@ This site is static and public-by-nature, so the main risk is account takeover a
 - Remove unused collaborators, old tokens and stale deploy keys.
 - Review Vercel environment variables and deployment protection.
 - Keep a separate recovery email and phone number for the accounts above.
-- Review DNS, domain ownership, and privacy settings for `taasinteriorstyling.in`.
+- Review DNS, domain ownership, and privacy settings for `taasinteriorstylist.in`.

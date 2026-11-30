@@ -3,14 +3,14 @@
 # Ref: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
 # Default: require owner sign-off on everything not listed below
-* @taas-living
+* @SHARV12456
 
 # Phone number and contact constants – the most critical files
-/index.html                   @taas-living
-/lib/site.ts                  @taas-living
-/scripts/verify-contact.mjs   @taas-living
+/index.html                   @SHARV12456
+/lib/site.ts                  @SHARV12456
+/scripts/verify-contact.mjs   @SHARV12456
 
 # Deployment and security config
-/vercel.json                  @taas-living
-/.github/                     @taas-living
-/robots.txt                   @taas-living
+/vercel.json                  @SHARV12456
+/.github/                     @SHARV12456
+/robots.txt                   @SHARV12456

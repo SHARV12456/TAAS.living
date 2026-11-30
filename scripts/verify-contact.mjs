@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const approvedNumber = '917400162509';
-const approvedDomain = 'taasinteriorstyling.in';
+const approvedDomain = 'taasinteriorstylist.in';
 const root = process.cwd();
 const candidates = [];
 
@@ -32,10 +32,14 @@ for (const file of candidates) {
   if (!/\.(html|js|mjs|json|txt|xml|css|map|svg)$/i.test(file)) continue;
   const text = fs.readFileSync(file, 'utf8');
 
-  const phoneMatches = [...text.matchAll(/\b(?:\+?91[-\s]?\d{10}|\d{10})\b/g)];
+  // Match only plausible Indian phone numbers: 10-digit starting 6-9, or +91/91 prefix variants
+  const phoneMatches = [...text.matchAll(/\b(?:\+?91[-\s]?[6-9]\d{9}|[6-9]\d{9})\b/g)];
   for (const match of phoneMatches) {
     const val = match[0].replace(/\D/g, '');
-    if (val && val !== approvedNumber && val.length >= 10) {
+    // Strip leading 91 country code for comparison
+    const normalized = val.length === 12 && val.startsWith('91') ? val : (val.length === 11 && val.startsWith('1') ? val.slice(1) : val);
+    const full = normalized.length === 10 ? '91' + normalized : normalized;
+    if (full && full !== approvedNumber) {
       foundBad = true;
       findings.push(`${file}: unexpected phone ${match[0]}`);
     }
@@ -49,8 +53,13 @@ for (const file of candidates) {
     findings.push(`${file}: unexpected wa.me link`);
   }
 
-  if (/https?:\/\/[^\s"'<>]+/i.test(text) && /\b(?:wa\.me|tel:)/i.test(text) && !/wa\.me\/917400162509/i.test(text)) {
-    findings.push(`${file}: unexpected WhatsApp or tel link`);
+  // Flag tel: links that use a number other than the approved one
+  const telMatches = [...text.matchAll(/tel:\+?(\d+)/gi)];
+  for (const m of telMatches) {
+    const digits = m[1].replace(/\D/g, '');
+    // Allow approved number (with or without leading 91)
+    const isApproved = digits === approvedNumber || digits === approvedNumber.slice(2);
+    if (!isApproved) findings.push(`${file}: unexpected tel link ${m[0]}`);
   }
 }
 

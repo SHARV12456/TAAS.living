@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://taasinteriorstyling.in';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://taasinteriorstylist.in';
 
 export const SITE_NAME = 'TAAS';
 export const SITE_DESCRIPTION = 'TAAS provides interior styling and home transformation support in Mumbai with a fixed-budget 10-day design challenge.';

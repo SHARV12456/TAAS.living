@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taasinteriorstyling.in/sitemap.xml
+Sitemap: https://taasinteriorstylist.in/sitemap.xml
